@@ -62,51 +62,50 @@ namespace csharp_scrabble_challenge.Main
             //{
             //    return _scores[char.Parse(_word)];
             //}
-            else if (_word.Length > 1)
+            
+            int sum = 0;
+            int multiplier = 1;
+            int curly = 0;
+            int square = 0;
+            char[] characters = _word.ToCharArray();
+            foreach (char item in characters)
             {
-                int sum = 0;
-                int multiplier = 1;
-                int curly = 0;
-                int square = 0;
-                char[] characters = _word.ToCharArray();
-                foreach (char item in characters)
+                if (Char.IsWhiteSpace(item) || curly < 0 || square < 0)
                 {
-                    if (Char.IsWhiteSpace(item) || curly < 0 || square < 0)
-                    {
-                        return 0;
-                    }
-                    else if (item == '{')
-                    {
-                        multiplier *= 2;
-                        curly += 1;
-                    }
-                    else if (item == '[')
-                    {
-                        multiplier *= 3;
-                        square += 1;
-                    }
-                    else if (item == '}' && curly >= 0)
-                    {
-                        multiplier /= 2;
-                        curly -= 1;
-                    }
-                    else if (item == ']' && square >= 0)
-                    {
-                        multiplier /= 3;
-                        square -= 1;
-                    }
-                    else
-                    {
-                        sum += _scores[item] * multiplier;
-                    }
+                    return 0;
                 }
+                else if (item == '{')
+                {
+                    multiplier *= 2;
+                    curly += 1;
+                }
+                else if (item == '[')
+                {
+                    multiplier *= 3;
+                    square += 1;
+                }
+                else if (item == '}' && curly >= 0)
+                {
+                    multiplier /= 2;
+                    curly -= 1;
+                }
+                else if (item == ']' && square >= 0)
+                {
+                    multiplier /= 3;
+                    square -= 1;
+                }
+                else
+                {
+                    sum += _scores[item] * multiplier;
+                }
+            }
 
-                return sum;
-            }
-            else
-            {
-                return 0;
-            }
+            return sum;
+ 
+            //else
+            //{
+            //    return 0;
+            //}
         }
     }
 }
